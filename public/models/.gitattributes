@@ -1,2 +1,0 @@
-TEC.gtlf filter=lfs diff=lfs merge=lfs -text
-judith.gtlf filter=lfs diff=lfs merge=lfs -text
