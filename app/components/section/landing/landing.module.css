@@ -20,7 +20,7 @@
 .title_landing{
     position: absolute;
     top: 58vh;
-    z-index: 8;
+    z-index: 10;
     display: flex;
     flex-direction: row;
     margin: 40px 0;
@@ -122,7 +122,7 @@
     display: flex;
     flex-direction: row;
     margin: 8px 0;
-    font-size: 19px;
+    font-size: 17px;
     background-color: #0000009a;
     padding: 5px 9px;
 }
@@ -445,7 +445,7 @@
     }
     .subtitle{
         transform: scale(0.7);
-        top: 70vh;
+        top: 82vh;
         font-size: 15px;
     }
     .judithCanvas{
@@ -459,6 +459,12 @@
 
     .title_landing{
         transform: scale(0.45) translateY(-300%);
+    }
+
+    .subtitle{
+        transform: scale(0.7);
+        top: 70vh;
+        font-size: 15px;
     }
 
     .logo_sticker, .logo_grafitti{
@@ -520,6 +526,9 @@
 
 @media (max-height:800px) and (min-width: 900px){
     .judithContainer::after{
+        display: none;
+    }
+    .subtitle{
         display: none;
     }
 }
