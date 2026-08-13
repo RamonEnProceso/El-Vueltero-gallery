@@ -19,6 +19,7 @@ const Landing = ({onGallery}:{onGallery : () => void}) =>{
         <LandingSocial></LandingSocial>
         <div ref={ref} className={styles.landing}>
                 <h1>El Vueltero&apos;s Gallery</h1>
+                <h2 className={styles.subtitle}>Cajón de Ilustraciones, Modelos y Laburos de Ramón</h2>
                 {
                 inView && (<>
                 <div className={styles.judithContainer}>
