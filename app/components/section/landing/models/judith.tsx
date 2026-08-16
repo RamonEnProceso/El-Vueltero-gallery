@@ -8,7 +8,7 @@ import { useInView } from "react-intersection-observer";
 import styles from "../landing.module.css"
 
 const JudithModel = () => {
-    const {scene, animations} = useGLTF("models/judith.gltf");
+    const {scene, animations} = useGLTF("GLTFs/judith.gltf");
     const { actions } = useAnimations(animations, scene);
 
     useEffect(()=>{

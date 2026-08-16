@@ -1,0 +1,101 @@
+import { useMemo, useRef, useState, useEffect } from "react";
+import * as THREE from "three";
+import { useGLTF, useAnimations, useTexture, useCursor } from "@react-three/drei";
+import { clone as cloneSkeleton } from "three/examples/jsm/utils/SkeletonUtils.js";
+import { ProjectBoxProps } from "@/app/models/project";
+import { useFrame } from "@react-three/fiber";
+
+const ProjectBox = ({ project, position, rotation, onSelect }: ProjectBoxProps) => {
+  const { scene, animations } = useGLTF("/GLTFs/box.gltf");
+
+  const coverTexture = useTexture(project.texture);
+
+  const clonedScene = useMemo(() => {
+    coverTexture.flipY = false;
+    coverTexture.colorSpace = THREE.SRGBColorSpace;
+    coverTexture.needsUpdate = true;
+
+    const clone = cloneSkeleton(scene);
+
+    clone.traverse((child) => {
+      if (child instanceof THREE.Mesh) {
+        const original = child.material as THREE.MeshStandardMaterial;
+        const isCover = original.name === "Portada y Disco";
+
+        const map = isCover ? coverTexture : (original.map ?? null);
+
+        const material = new THREE.MeshBasicMaterial({
+          map,
+          color: map ? new THREE.Color(0xffffff) : original.color,
+          side: original.side,
+          transparent: true,
+          opacity: original.opacity,
+          alphaTest: original.alphaTest,
+        });
+
+        child.material = material;
+      }
+    });
+
+    return clone;
+  }, [scene, coverTexture]);
+
+  const groupRef = useRef<THREE.Group>(null);
+  const { actions } = useAnimations(animations, groupRef);
+  const [isOpen, setIsOpen] = useState(false);
+  useCursor(isOpen);
+  useEffect(() => {
+    const action = actions["Abrir"];
+
+    if (!action) return;
+
+    action.setLoop(THREE.LoopOnce, 1);
+    action.clampWhenFinished = true;
+    action.timeScale = isOpen ? 1 : -1;
+    action.paused = false;
+    action.play();
+  }, [isOpen, actions]);
+
+  useFrame((_, delta) => {
+    if (!groupRef.current) return;
+
+    const targetZ = position[2] + (isOpen ? 1 : 0);
+
+    groupRef.current.position.z = THREE.MathUtils.damp(
+      groupRef.current.position.z,
+      targetZ,
+      8,
+      delta
+    );
+  });
+
+  return (
+    <group
+      ref={groupRef}
+      position={position}
+      rotation={rotation}
+    >
+      <primitive object={clonedScene} />
+
+      <mesh
+        onPointerOver={(e) => {
+          e.stopPropagation();
+          setIsOpen(true);
+        }}
+        onPointerOut={(e) => {
+          e.stopPropagation();
+          setIsOpen(false);
+        }}
+        onClick={(e) => {
+          e.stopPropagation();
+          onSelect();
+        }}
+      >
+        <boxGeometry args={[2, 2, 2]} />
+        <meshBasicMaterial transparent opacity={0} />
+      </mesh>
+    </group>
+  );
+};
+
+export default ProjectBox;

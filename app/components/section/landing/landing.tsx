@@ -6,19 +6,20 @@ import TitleLanding from "./title"
 import { useInView } from "react-intersection-observer"
 import { LandingButtons, LandingSocial } from "./landingbuttons"
 
-const Landing = ({onGallery}:{onGallery : () => void}) =>{
+const Landing = ({onGallery,landingRef}:{onGallery : () => void, landingRef:React.RefObject<HTMLElement| null>}) =>{
 
         const { ref, inView } = useInView({
                 triggerOnce: true,
                 rootMargin: "200px",
         });
 
-        return <section className={styles.section_landing}>
+        return <section className={styles.section_landing} ref={landingRef}>
         <TitleLanding title={"el vueltero"}></TitleLanding>
         <LandingButtons onGallery={onGallery}></LandingButtons>
         <LandingSocial></LandingSocial>
         <div ref={ref} className={styles.landing}>
                 <h1>El Vueltero&apos;s Gallery</h1>
+                <h2 className={styles.subtitle}>Cajón de Ilustraciones, Modelos y Laburos de Ramón</h2>
                 {
                 inView && (<>
                 <div className={styles.judithContainer}>

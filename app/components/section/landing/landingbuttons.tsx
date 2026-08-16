@@ -37,7 +37,7 @@ export const LandingSocial = () =>{
         ></Image></a>
         <a href="https://github.com/RamonEnProceso" target="_blank"><Image
         src="./assets/landing/github.webp"
-        alt="X link"
+        alt="Github link"
         width={50}
         height={50}
         ></Image></a>
