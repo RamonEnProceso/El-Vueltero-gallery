@@ -1,6 +1,9 @@
+import Menu from "../components/menu";
+
 export default function Tec() {
-  return (
-    <div style={{
+  return (<div>
+    <Menu></Menu>
+    <section style={{
       minHeight: "100vh",
       background: "#111",
       color: "#fff",
@@ -9,7 +12,8 @@ export default function Tec() {
       justifyContent: "center",
       fontSize: "1.5rem"
     }}>
-      <p>Página en blanco 🎨</p>
+      <p>Página en proceso :p</p>
+    </section>
     </div>
   );
 }
