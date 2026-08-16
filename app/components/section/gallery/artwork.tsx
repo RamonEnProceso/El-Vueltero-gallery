@@ -3,15 +3,7 @@ import Image from "next/image"
 import Overlay from "./overlay"
 import { useRef, useState } from "react"
 import styles from "./gallery.module.css"
-
-interface artwork{
-    title:string,
-    date:string,
-    url:string,
-    description: string,
-    tags: string[],
-    objectPosition?: string
-}
+import { artwork } from "@/app/models/artwork"
 
 const Artwork = ({artwork} : {artwork : artwork}) =>{
 
