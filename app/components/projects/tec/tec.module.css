@@ -1,0 +1,10 @@
+.tecSection{
+    height: 100vh;
+    width: 100%;
+}
+
+.canvas{
+    width: 100%;
+    height: 100vh;
+    padding-top: 45px;
+}
