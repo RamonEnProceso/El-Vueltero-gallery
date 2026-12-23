@@ -1,13 +1,15 @@
 import type { NextConfig } from "next";
 
-const nextConfig = {
+const devOrigins = process.env.ALLOWED_DEV_ORIGINS
+  ? process.env.ALLOWED_DEV_ORIGINS.split(",").map((origin) => origin.trim())
+  : [];
+
+const nextConfig: NextConfig = {
   output: "export",
   images: {
     unoptimized: true,
   },
-}
-
-module.exports = nextConfig
-
+  ...(devOrigins.length > 0 && { allowedDevOrigins: devOrigins }),
+};
 
 export default nextConfig;
