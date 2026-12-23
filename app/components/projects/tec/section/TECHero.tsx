@@ -4,7 +4,10 @@ import styles from "../tec.module.css"
 const TECHero = () =>{
     return (
         <section className={styles.tecSection}>
-            <TecRoom></TecRoom>
+            <div className={styles.canvasContainer}>
+                <TecRoom></TecRoom>
+            </div>
+            
         </section>
     )
 }

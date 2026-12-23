@@ -30,9 +30,9 @@ function randomDuration(min: number, max: number) {
 
 export function useTecBehavior() {
   const fsm = useRef<FSMState>({
-    phase: "idle",
+    phase: "greeting", // TEC arranca saludando al cargar la escena, luego retoma la FSM
     timer: 0,
-    duration: randomDuration(2, 4),
+    duration: 2.5, // respaldo; se reemplaza por la duración real del clip en el primer frame
     target: null,
     notebookStep: null,
   });
@@ -92,7 +92,7 @@ export function useTecBehavior() {
     tec: THREE.Object3D,
     camera: THREE.Camera,
     actions: Record<string, AnimationAction | null>,
-    pickRandomWalkTarget: () => THREE.Vector3 | null
+    pickRandomWalkTarget: (from?: THREE.Vector3) => THREE.Vector3 | null
   ) {
     const s = fsm.current;
     s.timer += delta;
@@ -124,7 +124,7 @@ export function useTecBehavior() {
         // estaba en "idle" -> sortea qué hace ahora
         const roll = Math.random();
         if (roll < 0.55) {
-          const target = pickRandomWalkTarget();
+          const target = pickRandomWalkTarget(tec.position);
           if (target) {
             s.phase = "walking";
             s.target = target;

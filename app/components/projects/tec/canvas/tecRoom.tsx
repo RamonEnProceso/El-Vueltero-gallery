@@ -28,15 +28,13 @@ export function TecRoom() {
 
   return (
     <div ref={containerRef} className={styles.canvas}>
-      {width > 0 && height > 0 && (
-        <Canvas>
-          <OrthographicCamera makeDefault near={0.1} far={1000} position={[0, 2, 5]} />
-          <CameraFitter aspect={aspect} />
-          <Suspense fallback={null}>
-            <TecModel />
-          </Suspense>
-        </Canvas>
-      )}
+      <Canvas>
+        <OrthographicCamera makeDefault near={0.1} far={1000} position={[0, 2, 5]} />
+        <CameraFitter aspect={aspect} />
+        <Suspense fallback={null}>
+          <TecModel />
+        </Suspense>
+      </Canvas>
     </div>
   );
 }
