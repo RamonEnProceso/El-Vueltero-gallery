@@ -51,7 +51,7 @@
 }
 
 .menuButtonsContainer li a:hover{
-    font-size: 20px;
+    transform: scale(1.1);
 }
 
 .icon:hover{
