@@ -26,28 +26,28 @@ const Landing = ({onGallery,landingRef}:{onGallery : () => void, landingRef:Reac
                 <JudithCanvas></JudithCanvas>
                 </div>
                 <div className={styles.newspaper_back}>
-                        <Image src={"/assets/landing/newspaper_1.webp"} 
+                        <Image src={"./assets/landing/newspaper_1.webp"} 
                         fill
                         alt=""
                         loading="eager"
                         ></Image>
                 </div>
                 <div className={`${styles.newspaper_back} ${styles.second}`}>
-                        <Image src={"/assets/landing/tapes.webp"} 
+                        <Image src={"./assets/landing/tapes.webp"} 
                         fill
                         alt=""
                         loading="eager"
                         ></Image>
                 </div>
                 <div className={styles.logo_sticker}>
-                        <Image src={"/assets/landing/el_vueltero_sticker.webp"} 
+                        <Image src={"./assets/landing/el_vueltero_sticker.webp"} 
                         fill
                         alt=""
                         loading="eager"
                         ></Image>
                 </div>
                 <div className={styles.logo_grafitti}>
-                        <Image src={"/assets/landing/el_vueltero_seal.webp"} 
+                        <Image src={"./assets/landing/el_vueltero_seal.webp"} 
                         fill
                         alt=""
                         loading="eager"
@@ -55,7 +55,7 @@ const Landing = ({onGallery,landingRef}:{onGallery : () => void, landingRef:Reac
                 </div>
                 <div className={`${styles.logo_pen} ${styles.left}`}>
                         <video
-                        src={"/assets/landing/el_vueltero_pen.webm#t=0.5"}
+                        src={"./assets/landing/el_vueltero_pen.webm#t=0.5"}
                         muted
                         playsInline
                         loop
@@ -68,7 +68,7 @@ const Landing = ({onGallery,landingRef}:{onGallery : () => void, landingRef:Reac
                 </div>
                 <div className={`${styles.logo_pen} ${styles.right}`}>
                         <video
-                        src={"/assets/landing/el_vueltero_pen.webm"}
+                        src={"./assets/landing/el_vueltero_pen.webm"}
                         muted
                         playsInline
                         loop
@@ -85,28 +85,28 @@ const Landing = ({onGallery,landingRef}:{onGallery : () => void, landingRef:Reac
         </div>
         <div className={styles.corner_container}>
                         <div className={`${styles.corner} ${styles.top_left}`}>
-                                <Image src={"/assets/landing/corner.webp"} 
+                                <Image src={"./assets/landing/corner.webp"} 
                                 fill
                                 alt=""
                                 loading="eager"
                                 ></Image>
                         </div>
                         <div className={`${styles.corner} ${styles.bottom_left}`}>
-                                <Image src={"/assets/landing/corner.webp"} 
+                                <Image src={"./assets/landing/corner.webp"} 
                                 fill
                                 alt=""
                                 loading="eager"
                                 ></Image>
                         </div>
                         <div className={`${styles.corner} ${styles.top_right}`}>
-                                <Image src={"/assets/landing/corner.webp"} 
+                                <Image src={"./assets/landing/corner.webp"} 
                                 fill
                                 alt=""
                                 loading="eager"
                                 ></Image>
                         </div>
                         <div className={`${styles.corner} ${styles.bottom_right}`}>
-                                <Image src={"/assets/landing/corner.webp"} 
+                                <Image src={"./assets/landing/corner.webp"} 
                                 fill
                                 alt=""
                                 loading="eager"

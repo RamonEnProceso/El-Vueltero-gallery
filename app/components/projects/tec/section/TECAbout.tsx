@@ -25,13 +25,13 @@ export const TECAbout = () =>{
                 <div className={styles.tecAboutSection_tec}>
                     <Image
                         className={styles.aboutImage} 
-                        src="/assets/tec/stickers/TEC-Idle.webp" alt="TEC" width={688} height={732}/>
+                        src="./assets/tec/stickers/TEC-Idle.webp" alt="TEC" width={688} height={732}/>
                     <Image
                         className={styles.aboutImage} 
-                        src="/assets/tec/stickers/TEC-Euforico.webp" alt="TEC" width={688} height={732}/>
+                        src="./assets/tec/stickers/TEC-Euforico.webp" alt="TEC" width={688} height={732}/>
                     <Image
                         className={styles.aboutImage} 
-                        src="/assets/tec/stickers/TEC-Cansado.webp" alt="TEC" width={688} height={732}/>
+                        src="./assets/tec/stickers/TEC-Cansado.webp" alt="TEC" width={688} height={732}/>
                 </div>
             </div>
             <div className={styles.aboutTec1}>

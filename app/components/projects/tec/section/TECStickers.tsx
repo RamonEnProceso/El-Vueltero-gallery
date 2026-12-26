@@ -8,22 +8,22 @@ export const TECStickers = () =>{
         <div className={styles.stickerContainer}>
             <Image
             className={styles.sticker} 
-            src="/assets/tec/stickers/TEC-Idle.webp" alt="TEC" width={300} height={300}/>
+            src="./assets/tec/stickers/TEC-Idle.webp" alt="TEC" width={300} height={300}/>
             <Image
             className={styles.sticker} 
-            src="/assets/tec/stickers/TEC-Euforico.webp" alt="TEC" width={300} height={300}/>
+            src="./assets/tec/stickers/TEC-Euforico.webp" alt="TEC" width={300} height={300}/>
             <Image
             className={styles.sticker} 
-            src="/assets/tec/stickers/TEC-Cansado.webp" alt="TEC" width={300} height={300}/>
+            src="./assets/tec/stickers/TEC-Cansado.webp" alt="TEC" width={300} height={300}/>
             <Image
             className={styles.sticker} 
-            src="/assets/tec/stickers/TEC-Notebook.webp" alt="TEC" width={300} height={300}/>
+            src="./assets/tec/stickers/TEC-Notebook.webp" alt="TEC" width={300} height={300}/>
             <Image
             className={styles.sticker} 
-            src="/assets/tec/stickers/TEC-Saludando.webp" alt="TEC" width={300} height={300}/>
+            src="./assets/tec/stickers/TEC-Saludando.webp" alt="TEC" width={300} height={300}/>
             <Image
             className={styles.sticker} 
-            src="/assets/tec/stickers/TEC-Triste.webp" alt="TEC" width={300} height={300}/>
+            src="./assets/tec/stickers/TEC-Triste.webp" alt="TEC" width={300} height={300}/>
         </div>
     </section>
     </>

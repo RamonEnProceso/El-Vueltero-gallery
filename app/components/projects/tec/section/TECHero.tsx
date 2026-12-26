@@ -6,7 +6,7 @@ import styles from "../tec.module.css"
 
 const TECHeroTitle = ({ lan }: { lan: Lan }) =>{
 
-    const imgLan: Record<Lan, string> = {"EN":"/assets/tec/TecHeroImgEN.webp", "ES":"/assets/tec/TecHeroImgES.webp"}
+    const imgLan: Record<Lan, string> = {"EN":"./assets/tec/TecHeroImgEN.webp", "ES":"./assets/tec/TecHeroImgES.webp"}
 
     return <div className={styles.heroTitleGrid}>
         <div className={styles.heroTitle}>

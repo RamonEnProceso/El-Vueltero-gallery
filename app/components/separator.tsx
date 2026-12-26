@@ -3,7 +3,7 @@ const Separator = () =>{
         height:"30px",
         width:"100%",
         backgroundColor:"black",
-        backgroundImage:'url("/assets/background/tape.webp")',
+        backgroundImage:'url("./assets/background/tape.webp")',
         backgroundSize:"300px 30px",
         filter:"drop-shadow(0 1px 1px #00000090)"
     }}>

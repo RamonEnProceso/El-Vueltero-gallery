@@ -6,7 +6,7 @@ import { ProjectBoxProps } from "@/app/models/project";
 import { useFrame } from "@react-three/fiber";
 
 const ProjectBox = ({ project, position, rotation, onSelect }: ProjectBoxProps) => {
-  const { scene, animations } = useGLTF("/GLTFs/box.gltf");
+  const { scene, animations } = useGLTF("./GLTFs/box.gltf");
 
   const coverTexture = useTexture(project.texture);
 
