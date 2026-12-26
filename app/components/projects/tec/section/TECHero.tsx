@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { useLanguage } from "@/app/i18n/LanguageContext";
 import type { Lan } from "@/app/i18n/texts";
 import { TecRoom } from "../canvas/tecRoom";
@@ -5,11 +6,11 @@ import styles from "../tec.module.css"
 
 const TECHeroTitle = ({ lan }: { lan: Lan }) =>{
 
-    const imgLan: Record<Lan, string> = {"EN":"assets/tec/TecHeroImgEN.webp", "ES":"assets/tec/TecHeroImgES.webp"}
+    const imgLan: Record<Lan, string> = {"EN":"/assets/tec/TecHeroImgEN.webp", "ES":"/assets/tec/TecHeroImgES.webp"}
 
     return <div className={styles.heroTitleGrid}>
         <div className={styles.heroTitle}>
-            <img src={imgLan[lan]}/>
+            <Image className={styles.heroTitleImage} src={imgLan[lan]} alt="TEC" width={341} height={148}/>
         </div>
     </div>
 }
