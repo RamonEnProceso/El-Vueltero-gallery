@@ -189,7 +189,7 @@
     content: "";
     width: 600px;
     height: 200px;
-    background-image: url("/assets/landing/ink_stain.webp");
+    background-image: url("../../../../public/assets/landing/ink_stain.webp");
     background-size: 100% 100%;
 }
 
@@ -292,7 +292,7 @@
     position: absolute;
     height: 100vh;
     aspect-ratio: 327/893;
-    background-image: url("/assets/landing/background_sideb.webp");
+    background-image: url("../../../../public/assets/landing/background_sideb.webp");
     background-size: 100%;
     z-index: -12;
 }

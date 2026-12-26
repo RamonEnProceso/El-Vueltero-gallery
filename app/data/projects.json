@@ -3,12 +3,12 @@
         "title": "TEC Racoon",
         "key": "tec",
         "route": "/tec",
-        "texture": "/projects/TEC_Cover.webp"
+        "texture": "./projects/TEC_Cover.webp"
     },
     {
         "title": "Blank",
         "key": "blank",
         "route": "/",
-        "texture": "/projects/Blank_Cover.webp"
+        "texture": "./projects/Blank_Cover.webp"
     }
 ]

@@ -29,7 +29,7 @@ const Overlay = ({text, videoRef} : Props) => {
           <p>{text}</p>
         </div>
         <VideoHover 
-          src={"/assets/gallery/tape.webm"}
+          src={"./assets/gallery/tape.webm"}
           videoRef={videoRef}
         ></VideoHover>
         </div>

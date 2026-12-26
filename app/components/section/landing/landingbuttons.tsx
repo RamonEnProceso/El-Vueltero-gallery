@@ -23,7 +23,7 @@ export const LandingSocial = () =>{
         width={50}
         height={50}
         ></Image></a>
-        <a href="https://www.youtube.com/@ElVueltero0" target="_blank"><Image
+        <a href="https://www.youtube.com/@AquelVueltero" target="_blank"><Image
         src="./assets/landing/youtube.webp"
         alt="Youtube link"
         width={60}
