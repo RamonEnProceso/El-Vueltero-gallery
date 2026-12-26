@@ -35,7 +35,7 @@ export const TECAbout = () =>{
                 </div>
             </div>
             <div className={styles.aboutTec1}>
-                <h2>¿Quién es TEC?</h2>
+                <h2 className={styles.tecTitle}>¿Quién es TEC?</h2>
                 {aboutTECRender(language)}
             </div>
         </div>
