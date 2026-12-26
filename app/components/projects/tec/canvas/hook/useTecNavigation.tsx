@@ -62,5 +62,16 @@ export function useTecNavigation(walkAreaMesh: THREE.Mesh | null) {
     [walkAreaMesh, isPathClear]
   );
 
-  return { pickRandomWalkTarget };
+  const isPointInWalkArea = useCallback(
+    (point: THREE.Vector3): boolean => {
+      if (!walkAreaMesh) return false;
+      const box = new THREE.Box3().setFromObject(walkAreaMesh);
+      const rayTop = box.max.y + 1;
+      raycaster.current.set(new THREE.Vector3(point.x, rayTop, point.z), new THREE.Vector3(0, -1, 0));
+      return raycaster.current.intersectObject(walkAreaMesh).length > 0;
+    },
+    [walkAreaMesh]
+  );
+
+  return { pickRandomWalkTarget, isPointInWalkArea };
 }

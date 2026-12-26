@@ -52,12 +52,12 @@ export function TecModel() {
     }
   }, [scene, mixer]);
 
-  const { pickRandomWalkTarget } = useTecNavigation(walkArea);
+  const { pickRandomWalkTarget, isPointInWalkArea } = useTecNavigation(walkArea);
   const { update, triggerGreeting } = useTecBehavior();
 
   useFrame((_, delta) => {
     if (!tecRef.current) return;
-    update(delta, tecRef.current, camera, actions, pickRandomWalkTarget);
+    update(delta, tecRef.current, camera, actions, pickRandomWalkTarget, isPointInWalkArea);
   });
 
   function handleClick(e: ThreeEvent<MouseEvent>) {

@@ -92,10 +92,12 @@ export function useTecBehavior() {
     tec: THREE.Object3D,
     camera: THREE.Camera,
     actions: Record<string, AnimationAction | null>,
-    pickRandomWalkTarget: (from?: THREE.Vector3) => THREE.Vector3 | null
+    pickRandomWalkTarget: (from?: THREE.Vector3) => THREE.Vector3 | null,
+    isPointInWalkArea?: (point: THREE.Vector3) => boolean
   ) {
+    const dt = Math.min(delta, 0.1);
     const s = fsm.current;
-    s.timer += delta;
+    s.timer += dt;
 
     if (s.timer >= s.duration) {
       s.timer = 0;
@@ -152,8 +154,13 @@ export function useTecBehavior() {
     if (s.phase === "walking" && s.target) {
       const dir = new THREE.Vector3().subVectors(s.target, tec.position).setY(0);
       const dist = dir.length();
+      const step = WALK_SPEED * dt;
 
-      if (dist < ARRIVE_THRESHOLD) {
+      if (dist < ARRIVE_THRESHOLD || step >= dist) {
+        if (!isPointInWalkArea || isPointInWalkArea(s.target)) {
+          tec.position.x = s.target.x;
+          tec.position.z = s.target.z;
+        }
         s.timer = s.duration; // fuerza el cambio de estado en el próximo frame
       } else {
         dir.normalize();
@@ -164,8 +171,14 @@ export function useTecBehavior() {
           new THREE.Vector3(0, 1, 0),
           angle
         );
-        tec.quaternion.slerp(targetQuat, delta * ROTATION_SPEED);
-        tec.position.add(dir.multiplyScalar(WALK_SPEED * delta));
+        tec.quaternion.slerp(targetQuat, dt * ROTATION_SPEED);
+
+        const nextPos = tec.position.clone().add(dir.multiplyScalar(step));
+        if (!isPointInWalkArea || isPointInWalkArea(nextPos)) {
+          tec.position.copy(nextPos);
+        } else {
+          s.timer = s.duration; // chocó con el límite del área caminable, frena
+        }
       }
     }
 
