@@ -1,11 +1,15 @@
+export type Lan = "ES" | "EN"
+
 export const texts = {
-    es: {
+    ES: {
         buttongallery: "Explorar galería",
         aboutMe: "Sobre mí",
+        projects: "Proyectos"
     },
-    en: {
+    EN: {
         buttongallery: "View Portfolio",
         aboutMe: "About me",
+        projects: "Projects"
     }
 }
 
