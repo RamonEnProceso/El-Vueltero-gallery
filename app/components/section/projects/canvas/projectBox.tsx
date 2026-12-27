@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState, useEffect } from "react";
+import { memo, useMemo, useRef, useState, useEffect } from "react";
 import * as THREE from "three";
 import { useGLTF, useAnimations, useTexture, useCursor } from "@react-three/drei";
 import { clone as cloneSkeleton } from "three/examples/jsm/utils/SkeletonUtils.js";
@@ -24,21 +24,33 @@ const ProjectBox = ({ project, position, rotation, onSelect }: ProjectBoxProps) 
 
         const map = isCover ? coverTexture : (original.map ?? null);
 
-        const material = new THREE.MeshBasicMaterial({
+        child.material = new THREE.MeshBasicMaterial({
           map,
-          color: map ? new THREE.Color(0xffffff) : original.color,
+          color: map ? 0xffffff : original.color,
           side: original.side,
           transparent: true,
           opacity: original.opacity,
           alphaTest: original.alphaTest,
         });
-
-        child.material = material;
       }
     });
 
     return clone;
   }, [scene, coverTexture]);
+
+  // Los materiales se crean a mano, así que se liberan a mano: R3F no elimina
+  // los objetos de un <primitive>. La geometría es compartida con el GLTF
+  // cacheado, por eso no se libera.
+  useEffect(
+    () => () => {
+      clonedScene.traverse((child) => {
+        if (child instanceof THREE.Mesh && child.material instanceof THREE.Material) {
+          child.material.dispose();
+        }
+      });
+    },
+    [clonedScene]
+  );
 
   const groupRef = useRef<THREE.Group>(null);
   const { actions } = useAnimations(animations, groupRef);
@@ -77,6 +89,11 @@ const ProjectBox = ({ project, position, rotation, onSelect }: ProjectBoxProps) 
     >
       <primitive object={clonedScene} />
 
+      {/*
+        Zona de colisión: con material.visible = false three no la dibuja (ni
+        color ni profundidad, así no tapa los proyectos) pero el raycast sigue
+        funcionando, porque no depende de visible.
+      */}
       <mesh
         onPointerOver={(e) => {
           e.stopPropagation();
@@ -88,14 +105,14 @@ const ProjectBox = ({ project, position, rotation, onSelect }: ProjectBoxProps) 
         }}
         onClick={(e) => {
           e.stopPropagation();
-          onSelect();
+          onSelect(project.route);
         }}
       >
         <boxGeometry args={[2, 2, 2]} />
-        <meshBasicMaterial transparent opacity={0} />
+        <meshBasicMaterial visible={false} />
       </mesh>
     </group>
   );
 };
 
-export default ProjectBox;
+export default memo(ProjectBox);
