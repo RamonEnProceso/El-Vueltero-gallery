@@ -1,14 +1,29 @@
 [
     {
+        "title": "Netbreak",
+        "key": "netbreak",
+        "route": "https://santino-aued.itch.io/net",
+        "texture": "./projects/Netbreak_Cover.webp",
+        "itchio":true
+    },
+    {
+        "title": "Bee The Builder",
+        "key": "beethebuilder",
+        "route": "https://elvueltero.itch.io/bee-the-builder",
+        "texture": "./projects/BeeTheBuilder_Cover.webp",
+        "itchio":true
+    },
+    {
+        "title": "Longmess",
+        "key": "longmess",
+        "route": "https://ranuuki.itch.io/longmess",
+        "texture": "./projects/Longmess_Cover.webp",
+        "itchio":true
+    },
+    {
         "title": "TEC Racoon",
         "key": "tec",
         "route": "/tec",
         "texture": "./projects/TEC_Cover.webp"
-    },
-    {
-        "title": "Blank",
-        "key": "blank",
-        "route": "/",
-        "texture": "./projects/Blank_Cover.webp"
     }
 ]

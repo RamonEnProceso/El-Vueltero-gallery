@@ -105,7 +105,11 @@ const ProjectBox = ({ project, position, rotation, onSelect }: ProjectBoxProps) 
         }}
         onClick={(e) => {
           e.stopPropagation();
-          onSelect(project.route);
+          if (project.itchio) {
+            window.open(project.route, "_blank", "noopener,noreferrer");
+          } else {
+            onSelect(project.route);
+          }
         }}
       >
         <boxGeometry args={[2, 2, 2]} />
