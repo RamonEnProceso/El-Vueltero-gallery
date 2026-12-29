@@ -5,6 +5,8 @@ import Separator from "../components/separator";
 import Projects from "../components/section/projects/project";
 import { LanguageProvider } from "../i18n/LanguageContext";
 import Menu from "../components/menu";
+import { ArtworkWindow } from "../components/section/gallery/artWindow";
+import { ArtworkProvider } from "../components/section/gallery/artworkContext";
 import { useEffect, useRef } from "react";
 import { useLocation } from "react-router-dom";
 
@@ -40,12 +42,15 @@ export default function Home() {
     <div >
       <main>
         <LanguageProvider>
-          <Menu></Menu>
-          <Landing onGallery={()=>scrollTo(galleryRef)} landingRef={landingRef}></Landing>
-          <Separator></Separator>
-          <Gallery galleryRef={galleryRef}></Gallery>
-          <Separator></Separator>
-          <Projects projectsRef={projectsRef}></Projects>
+          <ArtworkProvider>
+            <Menu></Menu>
+            <ArtworkWindow />
+            <Landing onGallery={()=>scrollTo(galleryRef)} landingRef={landingRef}></Landing>
+            <Separator></Separator>
+            <Gallery galleryRef={galleryRef}></Gallery>
+            <Separator></Separator>
+            <Projects projectsRef={projectsRef}></Projects>
+          </ArtworkProvider>
         </LanguageProvider>
       </main>
     </div>
