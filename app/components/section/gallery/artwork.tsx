@@ -4,8 +4,11 @@ import Overlay from "./overlay"
 import { useRef, useState } from "react"
 import styles from "./gallery.module.css"
 import { artwork } from "@/app/models/artwork"
+import { useArtwork } from "./artworkContext"
 
 const Artwork = ({artwork} : {artwork : artwork}) =>{
+
+    const { setContextArtwork } = useArtwork();
 
     const videoRef = useRef<HTMLVideoElement | null>(null);
     const photoRef = useRef<HTMLDivElement>(null);
@@ -53,7 +56,7 @@ const Artwork = ({artwork} : {artwork : artwork}) =>{
             }
     }
 
-    return <div ref={photoRef} className={styles.gallery_artwork_container} onMouseEnter={handleEnter} onMouseLeave={handleLeave} onMouseMove={handleMove}>
+    return <div ref={photoRef} className={styles.gallery_artwork_container} onMouseEnter={handleEnter} onMouseLeave={handleLeave} onMouseMove={handleMove} onClick={() => setContextArtwork(artwork)}>
     <div className={styles.gallery_artwork}>
                 <Overlay text={artwork.title} videoRef={videoRef}></Overlay>
                 <div ref={imageRef} className={styles.glare}>
