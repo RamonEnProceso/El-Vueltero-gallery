@@ -28,21 +28,20 @@
     place-items: center;
     background-color: #eeeeee;
     color: #1c1c1c;
-    border: 2px solid #1c1c1c;
+    border: 2px solid #d3d3d3;
     box-shadow: 0 3px 4px #0000008a;
     font-family: monospace;
     font-size: 28px;
     line-height: 1;
     cursor: pointer;
     user-select: none;
-    transition: transform 0.15s, background-color 0.15s;
+    transition: background-color 0.15s;
     
 }
 
 .close:hover{
     background-color: var(--first-color);
     color: #ffffff;
-    transform: scale(1.08);
 }
 
 .frame{
@@ -69,9 +68,6 @@
     width: 250px;
     max-width: calc(100% - 52px);
     padding: 5px;
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
     background-color: #f4f1e8;
     background-image: url("../../../../public/assets/background/tape.webp");
     color: #1c1c1c;
@@ -86,26 +82,39 @@
 
 .detailsBorder{
   padding: 13px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
   border: 3px solid #000000;
+}
+
+.detailsTitleDate{
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  grid-template-rows: repeat(1,1fr);
+  align-items: center;
 }
 
 .title{
     font-family: monospace;
-    font-size: 20px;
+    font-size: 24px;
     font-weight: bold;
     line-height: 1.15;
+    grid-column: span 2/ span 2;
 }
 
 .date{
     font-family: monospace;
-    font-size: 12px;
+    font-size: 20px;
     color: #6b675c;
     letter-spacing: 1px;
+    text-align:right;
+    grid-column-start: 3;
 }
 
 .description{
     font-family: monospace;
-    font-size: 14px;
+    font-size: 12px;
 }
 
 .tags{

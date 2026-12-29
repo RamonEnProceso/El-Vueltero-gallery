@@ -53,18 +53,11 @@ export const ArtworkWindow = () => {
           />
           <aside className={styles.details}>
             <div className={styles.detailsBorder}>
-            <h2 className={styles.title}>{contextArtwork.title}</h2>
-            <p className={styles.date}>{contextArtwork.date}</p>
+            <div className={styles.detailsTitleDate}>
+              <h2 className={styles.title}>{contextArtwork.title}</h2>
+              <p className={styles.date}>{contextArtwork.date.split("-")[0]}</p>
+            </div>
             <p className={styles.description}>{contextArtwork.description}</p>
-            {contextArtwork.tags.length > 0 && (
-              <div className={styles.tags}>
-                {contextArtwork.tags.map((tag, i) => (
-                  <span key={i} className={styles.tag}>
-                    {tag}
-                  </span>
-                ))}
-              </div>
-            )}
             </div>
           </aside>
         </div>
